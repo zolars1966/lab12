@@ -363,3 +363,54 @@ rectangle = Rectangle(p1, p2)
 
 print(rectangle)
 ```
+
+---
+
+### Задание 9.
+
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"Point({self.x}, {self.y})"
+
+    def __lt__(self, other):
+        return self.x < other.x and self.y > other.y
+
+    def __gt__(self, other):
+        return self.x > other.x and self.y < other.y
+
+
+class Rectangle:
+    def __init__(self, top_left, bottom_right):
+        if top_left < bottom_right:
+            self.top_left = top_left
+            self.bottom_right = bottom_right
+        else:
+            raise ValueError("Wrong Point ordEr!!!")
+
+    def __str__(self):
+        return (
+            f"Rectangle(top_left={self.top_left}, "
+            f"bottom_right={self.bottom_right})"
+        )
+
+
+# Функция объявлена отдельно от класса.
+def rectangle_area(self):
+    width = abs(self.bottom_right.x - self.top_left.x)
+    height = abs(self.top_left.y - self.bottom_right.y)
+    return width * height
+
+
+# Добавляем метод классу во время работы программы.
+Rectangle.area = rectangle_area
+
+rectangle = Rectangle(Point(1, 8), Point(6, 3))
+
+print(rectangle)
+print("Площадь прямоугольника:", rectangle.area())
+```
