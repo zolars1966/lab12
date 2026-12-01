@@ -320,3 +320,46 @@ print(p2)
 print("Координата x первой точки:", p1.x)
 print("Координата y первой точки:", p1.y)
 ```
+
+---
+
+### Задание 8.
+
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"Point({self.x}, {self.y})"
+
+    def __lt__(self, other):
+        return self.x < other.x and self.y > other.y
+
+    def __gt__(self, other):
+        return self.x > other.x and self.y < other.y
+
+
+class Rectangle:
+    def __init__(self, top_left, bottom_right):
+        if top_left < bottom_right:
+            self.top_left = top_left
+            self.bottom_right = bottom_right
+        else:
+            raise ValueError("Wrong Point ordEr!!!")
+
+    def __str__(self):
+        return (
+            f"Rectangle(top_left={self.top_left}, "
+            f"bottom_right={self.bottom_right})"
+        )
+
+
+# Проверка работы классов.
+p1 = Point(1, 8)
+p2 = Point(6, 3)
+rectangle = Rectangle(p1, p2)
+
+print(rectangle)
+```
