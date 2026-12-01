@@ -179,3 +179,62 @@ int main() {
 - Вызов `delete` освобождает динамический объект. Глобальный и локальный объекты уничтожаются автоматически в соответствии со временем жизни.
 
 Счётчик показывает количество созданных объектов, а не количество объектов, которые существуют в данный момент: деструктор для уменьшения счётчика не добавлялся.
+
+---
+
+### Задание 5.
+
+```cpp
+#include <iostream>
+
+class box {
+private:
+    double length;
+    double widht;
+    double height;
+
+public:
+    box(double l, double w, double h)
+        : length(l), widht(w), height(h) {}
+
+    double volume() const {
+        return length * widht * height;
+    }
+
+    void print() const {
+        std::cout << "Объём: " << volume() << '\n';
+    }
+};
+
+int main() {
+    box* x = new box(2.0, 3.0, 4.0);
+    box* y = new box(1.0, 2.0, 3.0);
+
+    std::cout << "До присваивания:\n";
+    std::cout << "x: ";
+    x->print();
+    std::cout << "y: ";
+    y->print();
+
+    // Копируем объект y в объект x.
+    *x = *y;
+
+    std::cout << "\nПосле *x = *y:\n";
+    std::cout << "x: ";
+    x->print();
+    std::cout << "y: ";
+    y->print();
+
+    // Теперь оба указателя указывают на один объект.
+    delete x;
+    x = y;
+
+    std::cout << "\nПосле x = y:\n";
+    std::cout << "Адрес x: " << x << '\n';
+    std::cout << "Адрес y: " << y << '\n';
+
+    delete x;
+
+    return 0;
+}
+```
