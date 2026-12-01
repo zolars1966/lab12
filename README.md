@@ -238,3 +238,61 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+### Задание 6.
+
+```cpp
+#include <iostream>
+#include <stdexcept>
+
+class rational {
+private:
+    long long nom;
+    unsigned long long denom;
+
+public:
+    // По умолчанию получаем 0/1.
+    rational() : nom(0), denom(1) {}
+
+    // Позволяет написать rational r = 3;
+    rational(long long n) : nom(n), denom(1) {}
+
+    // Позволяет написать rational r(-2, 3);
+    rational(long long n, unsigned long long d)
+        : nom(n), denom(d) {
+        if (d == 0)
+            throw std::invalid_argument("Знаменатель не может быть равен нулю");
+    }
+
+    // Конструктор копирования.
+    rational(const rational &other)
+        : nom(other.nom), denom(other.denom) {}
+
+    void print() const {
+        std::cout << nom << '/' << denom << '\n';
+    }
+};
+
+int main() {
+    rational a;
+    rational r = 3;
+    rational b(-2, 3);
+    rational t = b;
+
+    std::cout << "По умолчанию: ";
+    a.print();
+
+    std::cout << "Из целого числа: ";
+    r.print();
+
+    std::cout << "Из двух аргументов: ";
+    b.print();
+
+    std::cout << "Копия дроби: ";
+    t.print();
+
+    return 0;
+}
+```
