@@ -110,3 +110,72 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+### Задание 4.
+
+```cpp
+#include <iostream>
+
+class box {
+private:
+    double length;
+    double widht;
+    double height;
+    static int object_count;
+
+public:
+    box(double l, double w, double h)
+        : length(l), widht(w), height(h) {
+        ++object_count;
+    }
+
+    void print_addresses() const {
+        std::cout << "length: " << static_cast<const void*>(&length) << '\n';
+        std::cout << "widht:  " << static_cast<const void*>(&widht) << '\n';
+        std::cout << "height: " << static_cast<const void*>(&height) << '\n';
+        std::cout << "object_count: "
+                  << static_cast<const void*>(&object_count) << "\n\n";
+    }
+
+    static int get_object_count() {
+        return object_count;
+    }
+};
+
+int box::object_count = 0;
+
+// Глобальный объект: статическая память.
+box global_box(1.0, 2.0, 3.0);
+
+int main() {
+    // Динамическая память.
+    box* heap_box = new box(2.0, 3.0, 4.0);
+
+    // Локальный объект (стек).
+    box stack_box(3.0, 4.0, 5.0);
+
+    std::cout << "Глобальный объект:\n";
+    global_box.print_addresses();
+
+    std::cout << "Объект в куче:\n";
+    heap_box->print_addresses();
+
+    std::cout << "Локальный объект:\n";
+    stack_box.print_addresses();
+
+    std::cout << "Всего создано объектов: "
+              << box::get_object_count() << '\n';
+
+    delete heap_box;
+    return 0;
+}
+```
+
+- У каждого объекта свои поля `length`, `widht` и `height`, поэтому их адреса различаются.
+- Статическое поле `object_count` существует в одном экземпляре на весь класс. Поэтому его адрес во всех трёх вызовах будет одинаковым.
+- Глобальный объект создаётся в статической памяти до начала `main`, локальный — при выполнении объявления внутри `main`, динамический — при вызове `new`.
+- Вызов `delete` освобождает динамический объект. Глобальный и локальный объекты уничтожаются автоматически в соответствии со временем жизни.
+
+Счётчик показывает количество созданных объектов, а не количество объектов, которые существуют в данный момент: деструктор для уменьшения счётчика не добавлялся.
