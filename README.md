@@ -296,3 +296,27 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+### Задание 7.
+
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"Point({self.x}, {self.y})"
+
+
+# Проверка работы класса.
+p1 = Point(2, 5)
+p2 = Point(-1, 3)
+
+print(p1)
+print(p2)
+print("Координата x первой точки:", p1.x)
+print("Координата y первой точки:", p1.y)
+```
